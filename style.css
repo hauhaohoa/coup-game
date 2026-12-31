@@ -46,3 +46,29 @@ summary { cursor:pointer; font-weight:700; text-align:center; }
   .ban-tron li { width:82px; font-size:.85rem; }
   #baiToi li { width:105px; height:150px; }
 }
+.ban-tron li.chon-duoc { cursor:pointer; border-color:#ff5a6e; box-shadow:0 0 18px 5px #ff5a6e; }
+main:has(#ban:not([hidden])) h1,
+main:has(#ban:not([hidden])) #chep,
+main:has(#ban:not([hidden])) #phong > p:first-child { display:none; }
+
+main:has(#ban:not([hidden])) #maPhong {
+  font-size:.9rem; letter-spacing:.15em; text-align:right; margin:0; opacity:.7; }
+  main:has(#ban:not([hidden])) #maPhong { display:none; }
+#baiToi li::before { content:none; }
+#baiToi li { justify-content:flex-end; text-shadow:0 0 6px #000, 0 2px 3px #000; }
+#baiToi li {
+  width:140px; height:200px; padding:0 8px 14px;
+  border:none; outline:none; border-radius:10px;
+  background-color:transparent !important;
+  background-size:100% 100% !important;
+  font-size:.85rem; line-height:1.1; white-space:nowrap;
+}
+@media (max-width:380px) {
+  #baiToi li { width:120px; height:172px; font-size:.75rem; }
+}
+#baiToi li { font-size:0; text-shadow:none; padding:0; }
+#baiToi li { width:160px; height:228px; }
+@media (max-width:380px) {
+  #baiToi li { width:140px; height:200px; }
+}
+#baiToi li { box-shadow:none; }

@@ -297,6 +297,8 @@ const chonLa = i => sua(g => {
   }
 });
 
+let chonMuc = null;
+
 function veBan(phong) {
   const g = phong.game;
   $("ban").hidden = !g;
@@ -309,6 +311,7 @@ function veBan(phong) {
   const thang = song.length === 1 ? song[0] : null;
   const a = g.action;
   const toiSong = bai(g, toi).length > 0;
+    if (g.action || g.lose || luot !== toi) chonMuc = null;
 
   let chu = luot === toi ? "Đến lượt bạn!" : "Lượt của " + ten(luot);
   if (a) {
@@ -318,6 +321,7 @@ function veBan(phong) {
   }
   if (g.lose) chu = g.lose.id === toi ? "Bấm vào lá bạn muốn bỏ." : "Chờ " + ten(g.lose.id) + " bỏ bài…";
   if (thang) chu = "🏆 " + ten(thang) + " thắng!";
+  if (chonMuc) chu = "Bấm vào người bạn muốn " + VIEC[chonMuc].ten.toLowerCase() + ".";
   $("trangThai").textContent = chu;
   $("nhatKy").textContent = (g.log || "") + (g.lat ? " Đã lật: " + g.lat.join(", ") : "");
 
@@ -329,6 +333,14 @@ function veBan(phong) {
     li.style.left = 50 + 46 * Math.cos(goc) + "%";
     li.style.top = 50 + 46 * Math.sin(goc) + "%";
     li.classList.toggle("dang-luot", !thang && id === (g.lose?.id || luot));
+        if (chonMuc && id !== toi && bai(g, id).length) {
+      li.classList.add("chon-duoc");
+      li.onclick = chay(async () => {
+        const type = chonMuc;
+        chonMuc = null;
+        await khaiBao(type, id);
+      });
+    }
     li.append(
       the("strong", id === toi ? "Bạn" : ten(id)),
       the("small", "🪙 " + g.coins[id]),
@@ -341,7 +353,9 @@ function veBan(phong) {
                 "Đại sứ":"#2f7d32", "Nữ bá tước":"#b83b4b" };
   $("baiToi").replaceChildren(...bai(g, toi).map((vai, i) => {
     const li = the("li", vai);
-    li.style.background = mau[vai];
+        const anh = { "Công tước":"congtuoc", "Sát thủ":"satthu", "Đội trưởng":"doitruong",
+                  "Đại sứ":"daisu", "Nữ bá tước":"nubatuoc" };
+    li.style.background = `url(images/${anh[vai]}.png) center/cover, ${mau[vai]}`;
     li.onclick = chay(() => chonLa(i));
     return li;
   }));
@@ -359,9 +373,11 @@ function veBan(phong) {
       for (const [type, v] of Object.entries(VIEC)) {
         if (xu < (v.gia || 0) || (xu >= 10 && type !== "daoChinh")) continue;
         const nhan = v.ten + (v.vai ? " (" + v.vai + ")" : "");
-        if (!v.muc) nut(nhan, () => khaiBao(type));
-        else song.filter(id => id !== toi)
-          .forEach(id => nut(nhan + " → " + ten(id), () => khaiBao(type, id)));
+                if (!v.muc) nut(nhan, () => khaiBao(type));
+        else nut(chonMuc === type ? "✖ Hủy " + v.ten : nhan, async () => {
+          chonMuc = chonMuc === type ? null : type;
+          veBan(phong);
+        });
       }
     } else if (a && a.step !== "doi" && !a.passed?.[toi]) {
       const v = VIEC[a.type];
