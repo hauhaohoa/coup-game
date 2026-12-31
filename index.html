@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phòng chơi bài lừa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Phòng chơi bài lừa</h1>
+
+  <section id="sanh">
+    <input id="ten" maxlength="16" placeholder="Tên của bạn">
+    <button id="tao">Tạo phòng mới</button>
+    <input id="ma" maxlength="5" placeholder="Mã phòng (5 ký tự)">
+    <button id="vao" class="phu">Vào phòng</button>
+  </section>
+
+  <section id="phong" hidden>
+    <p>Mã phòng</p>
+    <p id="maPhong"></p>
+    <button id="chep" class="phu">Chép link mời</button>
+    <ul id="dsNguoi"></ul>
+    <p id="trangThai"></p>
+    <div id="ban" hidden>
+      <p id="nhatKy"></p>
+      <p>Bài của bạn</p>
+      <ul id="baiToi"></ul>
+      <div id="nut"></div>
+    </div>
+    <button id="batDau">Bắt đầu chơi</button>
+    <button id="roi" class="phu">Rời phòng</button>
+  </section>
+
+  <p id="loi" role="alert"></p>
+
+  <details>
+  <summary>📖 Xem luật</summary>
+  <p>Mỗi người 2 lá. Mất cả 2 là thua. Bạn được nói dối là mình có vai bất kỳ.</p>
+  <ul>
+    <li><b>Thu nhập:</b> +1 xu, không ai chặn được.</li>
+    <li><b>Viện trợ:</b> +2 xu, Công tước chặn được.</li>
+    <li><b>Công tước:</b> thu thuế +3 xu.</li>
+    <li><b>Sát thủ:</b> trả 3 xu, người bị chọn mất 1 lá.</li>
+    <li><b>Đội trưởng:</b> cướp 2 xu. Đội trưởng hoặc Đại sứ chặn được.</li>
+    <li><b>Đại sứ:</b> đổi bài.</li>
+    <li><b>Nữ bá tước:</b> chặn ám sát.</li>
+    <li><b>Đảo chính:</b> trả 7 xu, không chặn được. Có 10 xu thì bắt buộc.</li>
+    <li><b>Tôi không tin:</b> đúng thì người nói dối mất 1 lá, sai thì bạn mất 1 lá.</li>
+  </ul>
+  </details>
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+:root { --card:#fff8e7; --ink:#1c1c28; --gold:#ffc94d; --red:#c23b52; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--card); font-family:system-ui,sans-serif;
+  background:radial-gradient(circle at top,#3b2a63,#141127 70%) fixed; }
+main { max-width:440px; margin:auto; padding:20px 16px; text-align:center; }
+h1 { font-family:Georgia,serif; color:var(--gold); font-size:2rem; }
+input, button { width:100%; font:inherit; padding:13px; margin:6px 0;
+  border-radius:12px; border:2px solid transparent; }
+input { background:var(--card); color:var(--ink); text-align:center; }
+button { background:var(--gold); color:var(--ink); font-weight:700; cursor:pointer;
+  box-shadow:0 4px 0 #a9761c; }
+button:active { transform:translateY(3px); box-shadow:0 1px 0 #a9761c; }
+button:disabled { opacity:.4; cursor:default; }
+.phu { background:transparent; color:var(--card); border-color:#8d7fc0; box-shadow:none; }
+#maPhong { font-size:2.6rem; letter-spacing:.2em; margin:0; color:var(--gold); }
+ul { padding:0; }
+li { list-style:none; background:var(--card); color:var(--ink); padding:12px;
+  margin:8px 0; border-radius:12px; }
+#trangThai { font-size:1.2rem; font-weight:700; }
+[hidden] { display:none !important; }
+
+#dsNguoi.ban-tron { position:relative; height:340px; margin:50px 30px; border-radius:50%;
+  background:radial-gradient(#35946a,#1d5a41); border:12px solid #7a4a24;
+  box-shadow:0 12px 30px #0008, inset 0 0 30px #0007; }
+.ban-tron li { position:absolute; margin:0; width:100px; padding:8px;
+  transform:translate(-50%,-50%); border:3px solid #c9b58a; transition:.3s; }
+.ban-tron li.dang-luot { border-color:var(--gold); box-shadow:0 0 24px 7px var(--gold);
+  transform:translate(-50%,-50%) scale(1.12); }
+.ban-tron small { display:block; }
+
+#baiToi { display:flex; gap:14px; justify-content:center; }
+#baiToi li { width:120px; height:170px; margin:0; display:flex; align-items:center;
+  justify-content:center; color:white; font:700 1.25rem Georgia,serif;
+  border:5px solid var(--card); outline:2px solid var(--gold);
+  box-shadow:0 8px 16px #0008; }
+#nut { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+#nut button { margin:0; font-size:.9rem; }
+#nhatKy { min-height:1.4em; color:#cfc4f5; font-size:.95rem; }
+#trangThai { background:#0005; padding:12px; border-radius:12px; }
+details { margin-top:20px; text-align:left; background:#0004; padding:12px; border-radius:12px; }
+summary { cursor:pointer; font-weight:700; text-align:center; }
+#baiToi li { flex-direction:column; cursor:pointer; transition:transform .2s; }
+#baiToi li:hover { transform:translateY(-8px); }
+#baiToi li::before { content:"🎭"; font-size:3rem; }
+@media (max-width:380px) {
+  .ban-tron li { width:82px; font-size:.85rem; }
+  #baiToi li { width:105px; height:150px; }
+}
