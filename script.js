@@ -300,9 +300,55 @@ const chonLa = i => sua(g => {
 
 let chonMuc = null;
 
+function baiUp(so) {
+  const hop = the("span", so ? "" : "💀 Loại");
+  hop.className = "bai-up";
+  for (let i = 0; i < so; i++) hop.append(the("i", ""));
+  return hop;
+}
+
+const ANH = { "Công tước":"congtuoc", "Sát thủ":"satthu", "Đội trưởng":"doitruong",
+              "Đại sứ":"daisu", "Nữ bá tước":"nubatuoc" };
+
+function laGiua(vai, chuThich) {
+  const la = the("div", "");
+  la.className = "la-giua";
+  const hinh = the("div", vai ? "" : "💰");
+  hinh.className = "hinh";
+  if (vai) hinh.style.background = `url(images/${ANH[vai]}.png) center/contain no-repeat`;
+  la.append(hinh, the("b", chuThich));
+  return la;
+}
+
+function veSanKhau(g) {
+  const a = g.action;
+  if (!a || conSong(g).length < 2) return;
+  const ban = $("dsNguoi");
+  ban.classList.toggle("bi-chan", a.step === "chan");
+
+  const san = the("div", "");
+  san.className = "san-khau";
+  san.append(laGiua(VIEC[a.type].vai, VIEC[a.type].ten));
+  if (a.step === "chan") san.append(laGiua(a.blockVai, "🛡 Chặn"));
+  ban.append(san);
+
+  if (!a.target) return;
+  const dich = ban.querySelectorAll("li")[g.order.indexOf(a.target)];
+  const x = ban.clientWidth / 2, y = ban.clientHeight * 0.42;
+  const dx = dich.offsetLeft - x, dy = dich.offsetTop - y;
+  const ten = the("div", "");
+  ten.className = "mui-ten";
+  ten.style.left = x + "px";
+  ten.style.top = y + "px";
+  ten.style.width = Math.max(Math.hypot(dx, dy) - 55, 80) + "px";
+  ten.style.transform = `rotate(${Math.atan2(dy, dx)}rad)`;
+  ban.append(ten);
+}
+
 function veBan(phong) {
   const g = phong.game;
   $("ban").hidden = !g;
+  if (!g) $("baiToi").replaceChildren();
   $("dsNguoi").classList.toggle("ban-tron", !!g);
   if (!g) return;
 
@@ -331,8 +377,9 @@ function veBan(phong) {
   $("dsNguoi").replaceChildren(...g.order.map((id, i) => {
     const goc = Math.PI / 2 + 2 * Math.PI * (i - viTriToi) / n;
     const li = the("li", "");
-    li.style.left = 50 + 46 * Math.cos(goc) + "%";
-    li.style.top = 50 + 46 * Math.sin(goc) + "%";
+    li.style.left = 50 + 50 * Math.cos(goc) + "%";
+    li.style.top = 50 + 50 * Math.sin(goc) + "%";
+    if (id === toi) li.style.top = "76%";
     li.classList.toggle("dang-luot", !thang && id === (g.lose?.id || luot));
         if (chonMuc && id !== toi && bai(g, id).length) {
       li.classList.add("chon-duoc");
@@ -345,7 +392,7 @@ function veBan(phong) {
     li.append(
       the("strong", id === toi ? "Bạn" : ten(id)),
       the("small", "🪙 " + g.coins[id]),
-      the("small", "🂠".repeat(bai(g, id).length) || "💀 Loại")
+      id === toi && bai(g, id).length ? "" : baiUp(bai(g, id).length)
     );
     return li;
   }));
@@ -392,6 +439,7 @@ function veBan(phong) {
     }
   }
   $("nut").replaceChildren(...ds);
+  veSanKhau(g);
 
   const chuPhong = Object.entries(phong.players)
     .sort((x, y) => x[1].joinedAt - y[1].joinedAt)[0][0] === toi;
@@ -403,3 +451,4 @@ $("chep").onclick = chay(async () => {
   await navigator.clipboard.writeText(location.origin + location.pathname + "?room=" + maHienTai);
   $("chep").textContent = "Đã chép link";
 });
+$("dsNguoi").after($("baiToi"));
