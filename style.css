@@ -74,3 +74,9 @@ main:has(#ban:not([hidden])) #maPhong {
 #baiToi li { box-shadow:none; }
 details ol { padding-left:22px; }
 details ol li { list-style:decimal; background:none; color:inherit; padding:2px 0; margin:4px 0; }
+main:has(#ban:not([hidden])) { display:flex; flex-direction:column; }
+main:has(#ban:not([hidden])) #roi {
+  display:block; width:auto; margin:40px auto 0; padding:6px 14px;
+  font-size:.8rem; opacity:.55; }
+main:has(#ban:not([hidden])) #phong { display:contents; }
+main:has(#ban:not([hidden])) #roi { order:99; }

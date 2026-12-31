@@ -113,6 +113,7 @@ function moPhong(ma) {
 }
 
 async function roiPhong() {
+  if (!$("ban").hidden && !confirm("Bạn chắc chắn muốn rời ván?")) return;
   ngungNghe?.();
   const phongRef = ref(db, "rooms/" + maHienTai);
   if ((await get(phongRef)).val()?.status === "waiting") {
