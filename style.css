@@ -72,3 +72,5 @@ main:has(#ban:not([hidden])) #maPhong {
   #baiToi li { width:140px; height:200px; }
 }
 #baiToi li { box-shadow:none; }
+details ol { padding-left:22px; }
+details ol li { list-style:decimal; background:none; color:inherit; padding:2px 0; margin:4px 0; }

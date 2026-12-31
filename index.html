@@ -25,7 +25,6 @@
     <p id="trangThai"></p>
     <div id="ban" hidden>
       <p id="nhatKy"></p>
-      <p>Bài của bạn</p>
       <ul id="baiToi"></ul>
       <div id="nut"></div>
     </div>
@@ -37,19 +36,41 @@
 
   <details>
   <summary>📖 Xem luật</summary>
-  <p>Mỗi người 2 lá. Mất cả 2 là thua. Bạn được nói dối là mình có vai bất kỳ.</p>
-  <ul>
-    <li><b>Thu nhập:</b> +1 xu, không ai chặn được.</li>
-    <li><b>Viện trợ:</b> +2 xu, Công tước chặn được.</li>
-    <li><b>Công tước:</b> thu thuế +3 xu.</li>
-    <li><b>Sát thủ:</b> trả 3 xu, người bị chọn mất 1 lá.</li>
-    <li><b>Đội trưởng:</b> cướp 2 xu. Đội trưởng hoặc Đại sứ chặn được.</li>
-    <li><b>Đại sứ:</b> đổi bài.</li>
+  <p>Mỗi người có 2 lá úp. Mất cả 2 là thua, người cuối cùng còn bài thắng.
+     Chơi 2 người thì người đi trước có 1 xu, còn lại mỗi người 2 xu.</p>
+
+  <h3>A. 5 lá bài (mỗi loại 3 lá)</h3>
+  <ol>
+    <li><b>Công tước:</b> thu thuế +3 xu. Chặn viện trợ.</li>
+    <li><b>Sát thủ:</b> trả 3 xu, một người mất 1 lá.</li>
+    <li><b>Đội trưởng:</b> cướp tối đa 2 xu. Chặn bị cướp.</li>
+    <li><b>Đại sứ:</b> rút 2 lá, trả lại 2 lá. Chặn bị cướp.</li>
     <li><b>Nữ bá tước:</b> chặn ám sát.</li>
-    <li><b>Đảo chính:</b> trả 7 xu, không chặn được. Có 10 xu thì bắt buộc.</li>
-    <li><b>Tôi không tin:</b> đúng thì người nói dối mất 1 lá, sai thì bạn mất 1 lá.</li>
-  </ul>
-  </details>
+  </ol>
+
+  <h3>B. Việc ai cũng làm được</h3>
+  <ol>
+    <li><b>Thu nhập:</b> +1 xu, không ai chặn được.</li>
+    <li><b>Viện trợ:</b> +2 xu, ai cũng có thể xưng Công tước để chặn.</li>
+    <li><b>Đảo chính:</b> trả 7 xu, một người mất 1 lá, không chặn được.
+        Có từ 10 xu thì bắt buộc đảo chính.</li>
+  </ol>
+
+  <h3>C. Một lượt diễn ra thế nào</h3>
+  <ol>
+    <li>Chọn một việc. Được xưng lá mình không có.</li>
+    <li>Người khác chọn: Cho qua, Tôi không tin, hoặc Chặn.
+        Ám sát và cướp chỉ người bị nhắm mới được chặn.</li>
+    <li>Lời chặn cũng có thể bị "Tôi không tin".</li>
+  </ol>
+
+  <h3>D. Khi lật tẩy</h3>
+  <ol>
+    <li><b>Người bị nghi nói dối:</b> họ mất 1 lá, việc đó bị hủy.</li>
+    <li><b>Người bị nghi nói thật:</b> người nghi mất 1 lá, người kia đổi lá đó lấy lá mới.</li>
+    <li>Ám sát bị chặn thì vẫn mất 3 xu. Bị bắt quả tang nói dối thì được trả lại.</li>
+  </ol>
+</details>
 </main>
 
 <script type="module" src="script.js"></script>
