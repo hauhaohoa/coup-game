@@ -115,3 +115,4 @@ main #baiToi li { width:160px; height:228px; }
 @keyframes do-khien {
   from { opacity:0; transform:translateY(-50px) scale(1.6); }
 }
+main #baiToi:empty { display:none; }
